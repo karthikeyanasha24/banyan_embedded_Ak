@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>BanyanQI – Login</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --ink:#0A0F18; --ink-2:#111A2B; --emerald:#10B981; --emerald-d:#0C9A6E; --emerald-soft:#ECFDF5;
+    --gold:#E8CE93; --paper:#F7F9FC; --card:#FFFFFF; --text:#0D1526; --text-2:#5A6A82; --text-3:#94A2B8;
+    --line:#E7ECF3; --line-2:#D8E0EA; --radius:12px; --radius-lg:22px; --err:#EF4444;
+  }
+  body{font-family:'Inter',system-ui,sans-serif;background:radial-gradient(140% 120% at 100% 0%,#EEF3F9 0%,#F7F9FC 55%);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px;color:var(--text)}
+
+  .card{display:flex;width:100%;max-width:1000px;min-height:576px;background:var(--card);border-radius:var(--radius-lg);overflow:hidden;box-shadow:0 2px 6px rgba(13,21,38,.05),0 40px 80px -32px rgba(13,21,38,.28);border:1px solid var(--line)}
+
+  /* BRAND PANEL */
+  .brand{position:relative;width:46%;padding:46px 42px;display:flex;flex-direction:column;color:#fff;background:radial-gradient(120% 120% at 0% 0%,#16294A 0%,#0A0F18 62%);overflow:hidden}
+  .brand::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);background-size:22px 22px;opacity:.5;-webkit-mask-image:linear-gradient(180deg,#000,transparent 78%);mask-image:linear-gradient(180deg,#000,transparent 78%)}
+  .brand::after{content:'';position:absolute;top:-120px;right:-120px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(16,185,129,.34),transparent 68%);filter:blur(6px)}
+  .brand>*{position:relative;z-index:1}
+
+  .lockup{display:flex;align-items:center;gap:11px}
+  .mark{width:40px;height:40px;border-radius:11px;background:linear-gradient(150deg,var(--emerald),#0B7F5C);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px -6px rgba(16,185,129,.6)}
+  .mark svg{width:22px;height:22px}
+  .brand-name{font-size:18px;font-weight:600;letter-spacing:-.3px}
+  .brand-name small{display:block;font-size:10.5px;font-weight:500;letter-spacing:1.4px;color:rgba(255,255,255,.5);text-transform:uppercase;margin-top:1px}
+
+  .brand-mid{margin-top:44px;margin-bottom:auto}
+  .eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:#8EE9CE;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.28);padding:5px 12px;border-radius:100px;margin-bottom:20px}
+  .brand h2{font-family:'Fraunces',Georgia,serif;font-size:33px;font-weight:600;line-height:1.14;letter-spacing:-.4px;margin-bottom:14px}
+  .brand h2 em{font-style:italic;color:var(--gold)}
+  .brand p{font-size:14px;line-height:1.65;color:rgba(255,255,255,.62);font-weight:400;max-width:330px}
+
+  .feat{margin-top:26px;display:flex;flex-direction:column;gap:12px}
+  .feat-item{display:flex;align-items:center;gap:11px;font-size:13.5px;color:rgba(255,255,255,.82)}
+  .chk{width:22px;height:22px;border-radius:7px;background:rgba(16,185,129,.16);border:1px solid rgba(16,185,129,.34);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#8EE9CE}
+  .chk svg{width:12px;height:12px}
+
+  /* signature trust motif */
+  .trust{margin-top:34px;display:flex;align-items:center;gap:14px;padding:14px 16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;backdrop-filter:blur(4px)}
+  .ring{width:46px;height:46px;border-radius:50%;background:conic-gradient(var(--emerald) 0 82%,rgba(255,255,255,.14) 82% 100%);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .ring i{width:34px;height:34px;border-radius:50%;background:var(--ink);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;font-size:15px;color:#fff}
+  .trust .t1{font-size:13px;font-weight:600;color:#fff}
+  .trust .t2{font-size:11.5px;color:rgba(255,255,255,.55);margin-top:2px}
+
+  /* FORM PANEL */
+  .panel{flex:1;padding:52px 50px;display:flex;flex-direction:column;justify-content:center}
+  .secure{align-self:flex-end;display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:500;color:var(--text-3);margin-bottom:14px}
+  .secure svg{width:13px;height:13px}
+  .head h1{font-size:25px;font-weight:600;letter-spacing:-.5px;margin-bottom:7px}
+  .head p{font-size:13.5px;color:var(--text-2)}
+  .rolepill{display:inline-flex;align-items:center;gap:7px;background:var(--emerald-soft);color:var(--emerald-d);font-size:11.5px;font-weight:600;padding:6px 13px;border-radius:100px;margin:22px 0 26px}
+  .rolepill svg{width:13px;height:13px}
+
+  .fg{margin-bottom:17px}
+  .lbl{display:block;font-size:12px;font-weight:500;color:var(--text);margin-bottom:7px}
+  .iw{position:relative}
+  .ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-3);display:flex}
+  .ic svg{width:16px;height:16px}
+  .form-input{width:100%;height:46px;padding:0 14px 0 42px;font-family:inherit;font-size:14px;color:var(--text);background:#fff;border:1px solid var(--line-2);border-radius:var(--radius);outline:none;transition:.16s}
+  .form-input::placeholder{color:var(--text-3)}
+  .form-input:focus{border-color:var(--emerald);box-shadow:0 0 0 4px rgba(16,185,129,.12)}
+  .eye-btn{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--text-3);display:flex;padding:4px}
+  .eye-btn:hover{color:var(--text-2)}
+  .eye-btn svg{width:16px;height:16px}
+
+  .row{display:flex;align-items:center;justify-content:space-between;margin:6px 0 24px}
+  .remember-wrap{display:flex;align-items:center;gap:8px;cursor:pointer}
+  .remember-check{width:17px;height:17px;border:1.5px solid var(--line-2);border-radius:5px;display:flex;align-items:center;justify-content:center;background:#fff;transition:.15s;flex-shrink:0;color:#fff;font-size:11px}
+  .remember-check.checked{background:var(--emerald);border-color:var(--emerald)}
+  .remember-label{font-size:12.5px;color:var(--text-2);cursor:pointer}
+  .forgot{font-size:12.5px;color:var(--emerald-d);text-decoration:none;font-weight:600}
+  .forgot:hover{text-decoration:underline}
+
+  .btn-login{width:100%;height:48px;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--ink);color:#fff;font-family:inherit;font-size:14px;font-weight:600;border:none;border-radius:var(--radius);cursor:pointer;transition:.18s}
+  .btn-login svg{width:16px;height:16px;transition:transform .18s}
+  .btn-login:hover{background:#16233A;box-shadow:0 12px 26px -10px rgba(10,15,24,.55)}
+  .btn-login:hover svg{transform:translateX(3px)}
+  .btn-login:active{transform:scale(.99)}
+
+  .login-footer{text-align:center;margin-top:18px;font-size:12.5px;color:var(--text-2)}
+  .login-footer a{color:var(--emerald-d);font-weight:600;text-decoration:none;cursor:pointer}
+  .login-footer a:hover{text-decoration:underline}
+  .divider{display:flex;align-items:center;gap:12px;margin:22px 0 4px;color:var(--text-3);font-size:11px}
+  .divider::before,.divider::after{content:'';height:1px;background:var(--line);flex:1}
+  .terms{text-align:center;margin-top:16px;font-size:11px;color:var(--text-3)}
+  .terms a{color:var(--text-2);text-decoration:none;font-weight:500}
+
+  @media(max-width:720px){.brand{display:none}.panel{padding:40px 30px}}
+</style>
+</head>
+<body>
+
+<div class="card">
+
+  <!-- BRAND -->
+  <div class="brand">
+    <div class="lockup">
+      <div class="mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3l7 3v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/>
+          <path d="M9 12l2 2 4-4.5"/>
+        </svg>
+      </div>
+      <div class="brand-name">BanyanQI<small>Trust · Verified</small></div>
+    </div>
+
+    <div class="brand-mid">
+      <span class="eyebrow">◆ Compliance intelligence</span>
+      <h2>Every batch,<br><em>verified</em> and scored.</h2>
+      <p>Submit lab reports, track reviews, and issue QR-verified trust badges — all from one secure workspace.</p>
+
+      <div class="feat">
+        <div class="feat-item"><span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Automated COA verification</div>
+        <div class="feat-item"><span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Real-time Trust Score &amp; reports</div>
+        <div class="feat-item"><span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>QR-linked public verification</div>
+      </div>
+
+      <div class="trust">
+        <div class="ring"><i>A</i></div>
+        <div>
+          <div class="t1">Trust Score · Low risk</div>
+          <div class="t2">Processed in-house — your data never leaves</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORM -->
+  <div class="panel">
+    <span class="secure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Secure sign-in</span>
+
+    <div class="head">
+      <h1>Welcome back</h1>
+      <p>Sign in to your BanyanQI workspace to continue</p>
+    </div>
+
+    <span class="rolepill">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Client access
+    </span>
+
+    <form onsubmit="handleLogin(event)">
+      <div class="fg">
+        <label class="lbl">Email address</label>
+        <div class="iw">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
+          <input class="form-input" type="email" placeholder="you@company.com" required/>
+        </div>
+      </div>
+
+      <div class="fg">
+        <label class="lbl">Password</label>
+        <div class="iw">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+          <input class="form-input" type="password" id="pw" placeholder="••••••••" required/>
+          <button type="button" class="eye-btn" onclick="togglePw()">
+            <svg id="eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="remember-wrap" onclick="toggleCheck()">
+          <div class="remember-check" id="chk">✓</div>
+          <span class="remember-label">Remember me</span>
+        </div>
+        <a href="#" class="forgot">Forgot password?</a>
+      </div>
+
+      <button type="submit" class="btn-login" id="login-btn">Sign in <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+    </form>
+
+    <div class="login-footer" style="margin-top:20px;">
+      New to BanyanQI? <a onclick="window.parent.postMessage({type:'goToRegister'},'*')">Register as Client</a>
+    </div>
+    <div class="divider">or</div>
+    <div class="login-footer">
+      Reviewer or Admin? <a onclick="window.parent.postMessage({type:'goToCompanyLogin'},'*')">Company Login</a>
+    </div>
+
+    <div class="terms">By signing in, you agree to our <a href="#">Terms</a> &amp; <a href="#">Privacy Policy</a></div>
+  </div>
+
+</div>
+
+<script>
+  function togglePw() {
+    var pw = document.getElementById('pw');
+    var eye = document.getElementById('eye');
+    if (pw.type === 'password') {
+      pw.type = 'text';
+      eye.innerHTML = '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/>';
+    } else {
+      pw.type = 'password';
+      eye.innerHTML = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
+    }
+  }
+
+  var checked = false;
+  function toggleCheck() {
+    checked = !checked;
+    document.getElementById('chk').classList.toggle('checked', checked);
+  }
+
+  function handleLogin(e) {
+    e.preventDefault();
+    var btn = document.getElementById('login-btn');
+    var email = document.querySelector('input[type="email"]').value.trim();
+    var password = document.getElementById('pw').value;
+    if (!email || !password) return;
+    btn.textContent = 'Signing in...';
+    btn.disabled = true;
+    btn.style.opacity = '0.7';
+    window.parent.postMessage({ type: 'login', email: email, password: password }, '*');
+  }
+
+  document.querySelector('.forgot').addEventListener('click', function(e) {
+    e.preventDefault();
+    window.parent.postMessage({ type: 'forgotPassword' }, '*');
+  });
+
+  window.addEventListener('message', function(event) {
+    var data = event.data;
+    if (!data || !data.type) return;
+    if (data.type === 'loginResult') {
+      var btn = document.getElementById('login-btn');
+      btn.disabled = false;
+      btn.style.opacity = '1';
+      if (data.success) {
+        btn.textContent = '✓ Success';
+        btn.style.background = '#10B981';
+      } else {
+        btn.textContent = 'Sign in';
+        var existing = document.getElementById('login-error');
+        if (existing) existing.remove();
+        var errDiv = document.createElement('div');
+        errDiv.id = 'login-error';
+        errDiv.style.cssText = 'color:#EF4444;font-size:12px;text-align:center;margin-top:12px;';
+        errDiv.textContent = data.message;
+        btn.parentNode.appendChild(errDiv);
+        setTimeout(function() { if (errDiv.parentNode) errDiv.remove(); }, 5000);
+      }
+    }
+  });
+</script>
+</body>
+</html>
